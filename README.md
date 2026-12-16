@@ -11,3 +11,14 @@ I'm the GitHub Learning Lab bot and I'm here to help guide you in your journey t
 I'll meet you over there, can't wait to get started!
 
 This course is using the :sparkles: open source project [reveal.js](https://github.com/hakimel/reveal.js/). In some cases we’ve made changes to the history so it would behave during class, so head to the original project repo to learn more about the cool people behind this project.
+
+## Slideshow assets
+
+GitHub Pages serves the runtime files in `assets/reveal/` directly. No npm install is
+needed. The deck uses the Moon theme, League Gothic, Markdown, syntax highlighting,
+speaker notes and both print styles. Run `script/cibuild` to check the built site.
+
+When updating reveal.js, use `script/reveal-files.txt` to review the files to copy
+from the release pinned in `package-lock.json`. Keep both licenses. The existing
+`plugin/markdown/marked.js` differs from the reveal.js 3.9.2 archive. Review it
+separately before replacing it.

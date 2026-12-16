@@ -3,4 +3,11 @@
 set -e
 
 bundle exec jekyll build --baseurl "."
-htmlproofer _site/index.html --empty-alt-ignore
+# HTML checks alone miss plugins and fonts loaded by JavaScript or CSS.
+while IFS= read -r asset; do
+  if [ ! -s "_site/assets/reveal/$asset" ]; then
+    echo "Missing reveal.js asset $asset" >&2
+    exit 1
+  fi
+done < script/reveal-files.txt
+bundle exec htmlproofer _site/index.html --empty-alt-ignore
