@@ -3,19 +3,22 @@
 
 <title>{% if post.title %}{{ post.title }} | {{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/reveal/css/reset.css">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/reveal/css/reveal.css">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/reveal/css/theme/moon.css">
+<link rel="stylesheet" href="{{ '/assets/reveal/css/reset.css' | relative_url | escape }}">
+<link rel="stylesheet" href="{{ '/assets/reveal/css/reveal.css' | relative_url | escape }}">
+<link rel="stylesheet" href="{{ '/assets/reveal/css/theme/moon.css' | relative_url | escape }}">
 
 <!-- Theme used for syntax highlighting of code -->
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/reveal/lib/css/monokai.css">
+<link rel="stylesheet" href="{{ '/assets/reveal/lib/css/monokai.css' | relative_url | escape }}">
 
 <!-- Printing and PDF exports -->
-<script>
+<script id="reveal-print-config"
+        data-paper-url="{{ '/assets/reveal/css/print/paper.css' | relative_url | escape }}"
+        data-pdf-url="{{ '/assets/reveal/css/print/pdf.css' | relative_url | escape }}">
 	var link = document.createElement( 'link' );
 	link.rel = 'stylesheet';
 	link.type = 'text/css';
-	link.href = '{{ site.baseurl }}/assets/reveal/css/print/' +
-        ( /print-pdf/i.test(window.location.search) ? 'pdf.css' : 'paper.css' );
+	link.href = document.getElementById('reveal-print-config').getAttribute(
+		/print-pdf/i.test(window.location.search) ? 'data-pdf-url' : 'data-paper-url'
+	);
 	document.getElementsByTagName( 'head' )[0].appendChild( link );
 </script>

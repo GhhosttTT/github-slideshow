@@ -1,16 +1,38 @@
-<script src="{{ site.baseurl }}/assets/reveal/js/reveal.js"></script>
+<script id="reveal-runtime" src="{{ '/assets/reveal/js/reveal.js' | relative_url | escape }}"
+        data-asset-root="{{ '/assets/reveal/' | relative_url | escape }}"
+        data-reveal-config="{{ site.reveal | jsonify | escape }}"></script>
+<script>
+  (function () {
+    var runtime = document.getElementById('reveal-runtime');
+    if (!window.Reveal || typeof window.Reveal.initialize !== 'function') {
+      var warning = document.createElement('p');
+      warning.setAttribute('role', 'alert');
+      warning.textContent = 'The slideshow could not load. Check the site base URL and try again.';
+      document.body.insertBefore(warning, document.body.firstChild);
+      return;
+    }
 
-		<script>
-			// More info about config & dependencies:
-			// - https://github.com/hakimel/reveal.js#configuration
-			// - https://github.com/hakimel/reveal.js#dependencies
-			Reveal.initialize({
-				hash: true,
-				dependencies: [
-					{ src: '{{ site.baseurl }}/assets/reveal/plugin/markdown/marked.js' },
-					{ src: '{{ site.baseurl }}/assets/reveal/plugin/markdown/markdown.js' },
-					{ src: '{{ site.baseurl }}/assets/reveal/plugin/highlight/highlight.js' },
-					{ src: '{{ site.baseurl }}/assets/reveal/plugin/notes/notes.js', async: true }
-				]
-			});
-		</script>
+    var options = { hash: true };
+    try {
+      var settings = JSON.parse(runtime.getAttribute('data-reveal-config'));
+      if (settings && typeof settings === 'object' && !Array.isArray(settings)) {
+        Object.keys(settings).forEach(function (key) {
+          if (key !== '__proto__' && key !== 'constructor' && key !== 'prototype') {
+            options[key] = settings[key];
+          }
+        });
+      }
+    } catch (error) {
+      console.warn('Ignoring invalid Reveal configuration:', error);
+    }
+
+    var root = runtime.getAttribute('data-asset-root').replace(/\/$/, '') + '/';
+    options.dependencies = [
+      { src: root + 'plugin/markdown/marked.js' },
+      { src: root + 'plugin/markdown/markdown.js' },
+      { src: root + 'plugin/highlight/highlight.js' },
+      { src: root + 'plugin/notes/notes.js', async: true }
+    ];
+    window.Reveal.initialize(options);
+  })();
+</script>
